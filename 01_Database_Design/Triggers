@@ -1,0 +1,48 @@
+##new audit table to store these changes.
+
+USE EmployeeManagementDB;
+GO
+
+CREATE TABLE LeaveRequestAudit
+(
+    AuditID INT IDENTITY(1,1) PRIMARY KEY,
+    LeaveID INT NOT NULL,
+    OldStatus VARCHAR(20),
+    NewStatus VARCHAR(20),
+    ChangedBy VARCHAR(128),
+    ChangedDate DATETIME DEFAULT GETDATE(),
+
+    FOREIGN KEY (LeaveID)
+        REFERENCES LeaveRequests(LeaveID)
+);
+GO
+
+CREATE OR ALTER TRIGGER trg_LeaveStatusAudit
+ON LeaveRequests
+AFTER UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO LeaveRequestAudit
+    (
+        LeaveID,
+        OldStatus,
+        NewStatus,
+        ChangedBy,
+        ChangedDate
+    )
+    SELECT
+        I.LeaveID,
+        D.LeaveStatus,
+        I.LeaveStatus,
+        SUSER_SNAME(),
+        GETDATE()
+    FROM INSERTED I
+    INNER JOIN DELETED D
+        ON I.LeaveID = D.LeaveID
+    WHERE
+        ISNULL(I.LeaveStatus, '') <>
+        ISNULL(D.LeaveStatus, '');
+END;
+GO
