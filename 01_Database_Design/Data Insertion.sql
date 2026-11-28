@@ -44,7 +44,7 @@ VALUES
 ('Arun', 'Kumar', 'arun.kumar@company.com', '9876543212',
  '1984-11-10', 'Male', '2019-06-20', 3, 3, NULL, 'Active'),
 
-('Sneha', 'Patel', 'sneha.patel@company.com', '9876543213',
+('Sneha', 'Patel', 'jhansi@gmail.com', '9876543213',
  '1987-02-25', 'Female', '2022-02-01', 4, 4, NULL, 'Active');
 GO
 
