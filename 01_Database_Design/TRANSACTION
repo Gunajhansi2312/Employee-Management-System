@@ -1,1 +1,69 @@
 
+DECLARE @EmployeeID INT = 1001;
+DECLARE @PayrollMonth INT = 11;
+DECLARE @PayrollYear INT = 2026;
+
+BEGIN TRY
+
+    BEGIN TRANSACTION;
+
+    DECLARE
+        @BasicSalary DECIMAL(10,2),
+        @HRA DECIMAL(10,2),
+        @Allowances DECIMAL(10,2),
+        @Deductions DECIMAL(10,2),
+        @TotalEarnings DECIMAL(10,2),
+        @NetSalary DECIMAL(10,2);
+
+    SELECT
+        @BasicSalary = BasicSalary,
+        @HRA = HRA,
+        @Allowances = Allowances,
+        @Deductions = Deductions
+    FROM EmployeeSalary
+    WHERE EmployeeID = @EmployeeID;
+
+    IF @BasicSalary IS NULL
+        THROW 50003, 'Employee salary not found.', 1;
+
+    SET @TotalEarnings =
+        @BasicSalary + @HRA + @Allowances;
+
+    SET @NetSalary =
+        @TotalEarnings - @Deductions;
+
+    INSERT INTO Payroll
+    (
+        EmployeeID,
+        PayrollMonth,
+        PayrollYear,
+        TotalEarnings,
+        TotalDeductions,
+        NetSalary,
+        PayrollStatus
+    )
+    VALUES
+    (
+        @EmployeeID,
+        @PayrollMonth,
+        @PayrollYear,
+        @TotalEarnings,
+        @Deductions,
+        @NetSalary,
+        'Processed'
+    );
+
+    COMMIT TRANSACTION;
+
+    PRINT 'Payroll generated successfully';
+
+END TRY
+
+BEGIN CATCH
+
+    IF XACT_STATE() <> 0
+        ROLLBACK TRANSACTION;
+
+    PRINT ERROR_MESSAGE();
+
+END CATCH;
