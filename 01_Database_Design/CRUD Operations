@@ -1,3 +1,4 @@
+# Operations
 
 USE EmployeeManagementDB;
 GO
@@ -6,6 +7,7 @@ SELECT *
 FROM Employees;
 
 ## Display employee columns
+
 SELECT
     EmployeeID,
     FirstName,
@@ -15,4 +17,47 @@ SELECT
     EmploymentStatus
 FROM Employees;
 
-## active employees
+## Active employees
+
+SELECT *
+FROM Employees
+WHERE EmploymentStatus = 'Active';
+
+## INSERT – Add a new employee
+
+INSERT INTO Employees
+(
+    FirstName,
+    LastName,
+    Email,
+    PhoneNumber,
+    DateOfBirth,
+    Gender,
+    HireDate,
+    DepartmentID,
+    JobRoleID,
+    ManagerID,
+    EmploymentStatus
+)
+VALUES
+(
+    'Ramesh',
+    'Kumar',
+    'ramesh.kumar@company.com',
+    '9876543230',
+    '1998-05-15',
+    'Male',
+    '2026-11-28',
+    1,
+    5,
+    1001,
+    'Active'
+);
+
+## UPDATE – Update employee information
+
+UPDATE Employees
+SET PhoneNumber = '9894561236'
+WHERE Email = 'jhansi@gmail.com';
+
+
