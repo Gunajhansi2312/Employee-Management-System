@@ -60,4 +60,30 @@ UPDATE Employees
 SET PhoneNumber = '9894561236'
 WHERE Email = 'jhansi@gmail.com';
 
+## DELETE – Delete an employee
+
+BEGIN TRANSACTION;
+
+DELETE FROM Employees
+WHERE Email = 'jhansi@gmail.com';
+
+SELECT *
+FROM Employees
+WHERE Email = 'jhansi@gmail.com';
+
+ROLLBACK TRANSACTION;
+
+
+## JOIN – Employees and Departments
+
+SELECT
+    E.EmployeeID,
+    E.FirstName,
+    E.LastName,
+    D.DepartmentName,
+    D.Location
+FROM Employees E
+INNER JOIN Departments D
+    ON E.DepartmentID = D.DepartmentID;
+
 
