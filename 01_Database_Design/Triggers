@@ -41,8 +41,6 @@ BEGIN
     FROM INSERTED I
     INNER JOIN DELETED D
         ON I.LeaveID = D.LeaveID
-    WHERE
-        ISNULL(I.LeaveStatus, '') <>
-        ISNULL(D.LeaveStatus, '');
+   
 END;
 GO
