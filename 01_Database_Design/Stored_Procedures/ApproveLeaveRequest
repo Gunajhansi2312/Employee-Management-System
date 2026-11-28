@@ -1,0 +1,56 @@
+USE EmployeeManagementDB;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.ApproveLeaveRequest
+(
+    @LeaveRequestID INT,
+    @ApprovedBy INT,
+    @LeaveStatus VARCHAR(20)
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Validate leave status
+    IF @LeaveStatus NOT IN ('Approved', 'Rejected')
+    BEGIN
+        PRINT 'Invalid Leave Status. Use Approved or Rejected.';
+        RETURN;
+    END;
+
+    -- Check whether leave request exists
+    IF NOT EXISTS
+    (
+        SELECT 1
+        FROM LeaveRequests
+        WHERE LeaveRequestID = @LeaveRequestID
+    )
+    BEGIN
+        PRINT 'Leave Request not found.';
+        RETURN;
+    END;
+
+    -- Allow only pending requests
+    IF EXISTS
+    (
+        SELECT 1
+        FROM LeaveRequests
+        WHERE LeaveRequestID = @LeaveRequestID
+          AND LeaveStatus <> 'Pending'
+    )
+    BEGIN
+        PRINT 'This leave request has already been processed.';
+        RETURN;
+    END;
+
+    -- Approve or reject leave request
+    UPDATE LeaveRequests
+    SET
+        LeaveStatus = @LeaveStatus,
+        ApprovedBy = @ApprovedBy,
+        ApprovalDate = GETDATE()
+    WHERE LeaveRequestID = @LeaveRequestID;
+
+    PRINT 'Leave request processed successfully.';
+END;
+GO
