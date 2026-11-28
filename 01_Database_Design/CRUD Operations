@@ -1,1 +1,15 @@
 
+USE EmployeeManagementDB;
+GO
+
+SELECT * 
+FROM Employees;
+
+SELECT
+    EmployeeID,
+    FirstName,
+    LastName,
+    Email,
+    HireDate,
+    EmploymentStatus
+FROM Employees;
