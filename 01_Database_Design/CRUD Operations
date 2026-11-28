@@ -5,6 +5,7 @@ GO
 SELECT * 
 FROM Employees;
 
+## Display employee columns
 SELECT
     EmployeeID,
     FirstName,
@@ -13,3 +14,5 @@ SELECT
     HireDate,
     EmploymentStatus
 FROM Employees;
+
+## active employees
