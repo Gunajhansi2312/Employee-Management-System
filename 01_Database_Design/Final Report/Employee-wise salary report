@@ -1,0 +1,17 @@
+SELECT
+    E.EmployeeID,
+    E.FirstName + ' ' + E.LastName AS EmployeeName,
+    D.DepartmentName,
+  
+    S.BasicSalary,
+    S.HRA,
+    S.Allowances,
+    (S.BasicSalary + S.HRA + S.Allowances) AS GrossSalary
+FROM Employees E
+INNER JOIN Departments D
+    ON E.DepartmentID = D.DepartmentID
+    INNER JOIN EmployeeSalary S
+    ON E.EmployeeID = S.EmployeeID
+WHERE 
+E.EmploymentStatus = 'Active'
+ORDER BY E.EmployeeID;
